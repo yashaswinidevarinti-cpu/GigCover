@@ -86,6 +86,8 @@ Even in parametric systems, fraud (e.g., GPS spoofing) is a risk. Our AI:
 
 In response to emerging GPS-spoofing syndicates, GigCover has pivoted from "GPS-only" verification to a **Multi-Factored Proof-of-Presence (PoP)** architecture. Our AI/ML layer now treats location as a probabilistic score rather than a binary coordinate.
 
+**The Solution**: We counteract coordinated fraud by correlating device telemetry (accelerometer, Wi-Fi fingerprinting) with live platform activity logs. By detecting "scripted" movement vs. "human" chaos, we protect the liquidity pool without compromising the instant payout promise for honest workers.
+
 ### 1. The Differentiation: Genuine Stranding vs. Spoofing
 Our AI differentiates bad actors by looking for **"Movement Entropy"**:
 *   **The Bad Actor**: A spoofed GPS coordinate is often mathematically "perfect" or follows a repetitive script. The actor is usually stationary or moving in a linear, jitter-free path at a desk.
@@ -97,6 +99,7 @@ To detect coordinated fraud rings, GigCover analyzes a **Multi-Sensor Data Fusio
 *   **Platform Activity Correlation**: We ingest real-time metadata from the partner’s delivery app. A "stranded" worker should have a history of "Order Assigned" or "Searching for Orders" in that specific geofence within the last 60 minutes.
 *   **Device Health Profiling**: GPS spoofing apps require "Mock Location" settings or specific background processes. Our SDK detects these system-level flags and analyzes **Battery Drain/CPU Thermal patterns** unique to spoofing emulation.
 *   **Peer Proximity Jitter**: If 50 workers are "static" in the exact same 10-meter radius during a storm, the AI identifies this as a **Sync-Syndicate** anomaly and flags the entire group for manual verification.
+*   **Temporal Claim Syncing**: Our AI flags groups of devices that trigger a claim within a 5-second synchronized window, a typical signature of a Telegram-coordinated "scripted" attack.
 
 ### 3. The UX Balance: Guarding the Honest Worker
 We solve the "Network Drop" vs. "Fraud" dilemma through a **Tiered Payout & Verification** workflow:
